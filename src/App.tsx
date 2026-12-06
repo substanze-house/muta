@@ -126,6 +126,15 @@ export default function App() {
     setState(prev => { const seen = new Set(prev.events.map(e => e.id)); const fresh = items.filter(e => !seen.has(e.id)); return { ...prev, events: [...fresh, ...prev.events], audits: [{ id: uid('aud'), at: Date.now(), actor: 'Tuki', action: 'Calendario importado', detail: `${fresh.length} eventos` }, ...prev.audits] }; });
   }
 
+  async function draftCase(id: string) {
+    const item = state.cases.find(entry => entry.id === id);
+    if (!item) throw new Error('Caso no encontrado.');
+    const response = await fetch('/api/draft', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ case: item }) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Modelo local no disponible.');
+    setState(prev => ({ ...prev, cases: prev.cases.map(entry => entry.id === id ? { ...entry, aiText: data.text, aiModel: data.model } : entry) }));
+  }
+
   function decide(id: string, status: 'approved' | 'rejected') {
     setState(prev => ({
       ...prev,
@@ -176,6 +185,7 @@ export default function App() {
             onDecide={decide}
             onRunDemo={runDemo}
             onHow={() => setPage('how')}
+            onDraft={draftCase}
           />
         )}
         {page === 'agents' && <AgentsPage state={state} onTuki={() => setShowTuki(true)} onMut={() => setShowMut(true)} />}
@@ -370,7 +380,7 @@ function DayPage({ state, onAddTask, onToggleTask, onCreateTuki }: { state: Stat
   );
 }
 
-function CompanyPage({ state, activeMut, cases, currentCase, onSelect, onCreateMut, onSelectMut, onCreateCase, onDecide, onRunDemo, onHow }: {
+function CompanyPage({ state, activeMut, cases, currentCase, onSelect, onCreateMut, onSelectMut, onCreateCase, onDecide, onRunDemo, onHow, onDraft }: {
   state: State;
   activeMut?: Mut;
   cases: Case[];
@@ -382,9 +392,21 @@ function CompanyPage({ state, activeMut, cases, currentCase, onSelect, onCreateM
   onDecide: (id: string, status: 'approved' | 'rejected') => void;
   onRunDemo: () => void;
   onHow: () => void;
+  onDraft: (id: string) => Promise<void>;
 }) {
   const [showForm, setShowForm] = useState(false);
+  const [drafting, setDrafting] = useState(false);
+  const [draftError, setDraftError] = useState('');
   const [form, setForm] = useState({ title: '', summary: '', proposal: '', risk: '', amount: '', evidence: '' });
+
+  async function generateDraft() {
+    if (!currentCase) return;
+    setDrafting(true);
+    setDraftError('');
+    try { await onDraft(currentCase.id); }
+    catch (error) { setDraftError(error instanceof Error ? error.message : 'Modelo local no disponible.'); }
+    finally { setDrafting(false); }
+  }
 
   const demoPanel = (
     <div className="demo-panel">
@@ -424,7 +446,7 @@ function CompanyPage({ state, activeMut, cases, currentCase, onSelect, onCreateM
         <div className="queue">
           {cases.length ? cases.map(item => <button key={item.id} className="queue-item" data-active={currentCase?.id === item.id} type="button" onClick={() => onSelect(item.id)}><div><b>{item.title}</b><span className={`status ${item.status}`}>{item.status === 'pending' ? 'Pendiente' : item.status === 'approved' ? 'Aprobado' : 'Rechazado'}</span></div><p>{item.summary}</p><small>{item.amount.toFixed(2).replace('.', ',')} € · {item.evidence.length} evidencias</small></button>) : <p className="fine">Sin casos. Crea el primero.</p>}
         </div>
-        {currentCase && <article className="case-detail"><p className="kicker">Caso preparado</p><h2>{currentCase.title}</h2><div className="case-meta"><span className={`status ${currentCase.status}`}>{currentCase.status === 'pending' ? 'Pendiente' : currentCase.status === 'approved' ? 'Aprobado' : 'Rechazado'}</span><b>{currentCase.amount.toFixed(2).replace('.', ',')} €</b></div><h3>Qué pasó</h3><p>{currentCase.summary}</p><h3>Evidencia</h3>{currentCase.evidence.map((item, index) => <div className="evidence" key={index}><b>{item.label}</b><span>{item.detail}</span></div>)}<h3>Propuesta</h3><p className="proposal">{currentCase.proposal}</p><h3>Riesgo</h3><p className="fine">{currentCase.risk}</p>{currentCase.status === 'pending' ? <div className="actions"><button className="primary" type="button" onClick={() => onDecide(currentCase.id, 'approved')}>Aprobar</button><button className="button" type="button" onClick={() => onDecide(currentCase.id, 'rejected')}>Rechazar</button></div> : <p className="fine">Decidido.</p>}</article>}
+        {currentCase && <article className="case-detail"><p className="kicker">Caso preparado</p><h2>{currentCase.title}</h2><div className="case-meta"><span className={`status ${currentCase.status}`}>{currentCase.status === 'pending' ? 'Pendiente' : currentCase.status === 'approved' ? 'Aprobado' : 'Rechazado'}</span><b>{currentCase.amount.toFixed(2).replace('.', ',')} €</b></div><h3>Qué pasó</h3><p>{currentCase.summary}</p><h3>Evidencia</h3>{currentCase.evidence.map((item, index) => <div className="evidence" key={index}><b>{item.label}</b><span>{item.detail}</span></div>)}<h3>Propuesta</h3><p className="proposal">{currentCase.proposal}</p><h3>Explicación de Mut</h3>{currentCase.aiText ? <div className="ai-block"><span>{currentCase.aiModel || 'Modelo local'}</span><p>{currentCase.aiText}</p></div> : <div className="ai-generate"><button className="button" type="button" onClick={generateDraft} disabled={drafting}>{drafting ? 'Redactando con el modelo local…' : 'Redactar explicación con modelo local'}</button>{draftError && <p className="fine error-text">{draftError}</p>}</div>}<h3>Riesgo</h3><p className="fine">{currentCase.risk}</p>{currentCase.status === 'pending' ? <div className="actions"><button className="primary" type="button" onClick={() => onDecide(currentCase.id, 'approved')}>Aprobar</button><button className="button" type="button" onClick={() => onDecide(currentCase.id, 'rejected')}>Rechazar</button></div> : <p className="fine">Decidido.</p>}</article>}
       </div>
     </section>
   );

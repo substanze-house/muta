@@ -26,7 +26,7 @@ Los dos se crean desde la interfaz. No hay agentes de fábrica.
 | Microsoft OAuth | Implementado; requiere credenciales | `server/index.mjs` |
 | iCloud IMAP/CalDAV | Implementado; requiere contraseña de aplicación | `server/index.mjs` |
 | WhatsApp / voz | Roadmap | — |
-| LLM redactando | Roadmap | — |
+| LLM local redactando | Implementado; Qwen2.5-7B Q5 opcional | `server/index.mjs` |
 
 ## Arquitectura
 

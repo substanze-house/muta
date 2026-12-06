@@ -47,6 +47,8 @@ export type Case = {
   status: 'pending' | 'approved' | 'rejected';
   createdAt: number;
   decidedAt?: number;
+  aiText?: string;
+  aiModel?: string;
 };
 
 export type AuditEvent = {

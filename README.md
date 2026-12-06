@@ -46,6 +46,14 @@ pnpm start        # app + servicio de conectores en http://127.0.0.1:4400
 - Si faltan credenciales, los botones quedan desactivados. No se simula una conexión.
 - Solo lectura: no envía correo ni modifica calendarios.
 
+## IA local
+
+- Modelo residente: **Qwen2.5-7B-Instruct Q5_K_M** en Ollama.
+- `LOCAL_MODEL` configurable en `.env`.
+- Solo **redacta** la explicación del caso; las reglas y las cifras siguen siendo deterministas.
+- El servidor valida que el texto no introduzca cifras que no estén en el caso; si lo hace, no lo muestra.
+- Arranque: `ollama serve` + `pnpm start`.
+
 ## Verificado
 
 - Crear Tuki “Ana” y tarea “llamar a Luis” a las 16:00.

@@ -23,6 +23,8 @@ loadEnv();
 
 const PORT = Number(process.env.PORT || 4400);
 const PUBLIC_URL = process.env.PUBLIC_URL || `http://127.0.0.1:${PORT}`;
+const OLLAMA_URL = process.env.OLLAMA_URL || 'http://127.0.0.1:11434';
+const LOCAL_MODEL = process.env.LOCAL_MODEL || 'qwen2.5:7b-instruct-q5_K_M';
 const sessions = new Map();
 const states = new Map();
 
@@ -215,6 +217,15 @@ async function icloudCalendar(credentials) {
   return events.slice(0, 30);
 }
 
+function numericTokens(value) {
+  return (String(value).match(/\d+(?:[.,]\d+)?/g) || []).map(token => Number(token.replace(',', '.')));
+}
+
+function verifiedText(text, caseData) {
+  const allowed = new Set(numericTokens(JSON.stringify(caseData)));
+  return numericTokens(text).every(value => allowed.has(value));
+}
+
 async function handleApi(req, res, url) {
   const sess = session(req, res);
   if (url.pathname === '/api/health') return json(res, 200, { ok: true });
@@ -224,6 +235,38 @@ async function handleApi(req, res, url) {
       microsoft: { configured: providers.microsoft.configured, connected: Boolean(sess.tokens.microsoft) },
       icloud: { configured: true, connected: Boolean(sess.icloud) },
     });
+  }
+  if (url.pathname === '/api/draft' && req.method === 'POST') {
+    const input = await body(req);
+    if (!input.case) return json(res, 400, { error: 'Falta el caso.' });
+    const c = input.case;
+    const prompt = [
+      'Eres Mut, agente de empresa de Muta. Redacta una explicación breve en español para un aprobador humano.',
+      'No cambies cifras, nombres ni la propuesta. No inventes datos. No digas que has ejecutado nada.',
+      'No sumes ni recalcules. No escribas totales que no aparezcan literalmente en la propuesta. Si mencionas una cifra, debe estar en el caso.',
+      'Usa solo la evidencia y la propuesta. Máximo 90 palabras. Tono profesional y claro.',
+      `Caso: ${c.title || ''}`,
+      `Resumen: ${c.summary || ''}`,
+      `Evidencia: ${(c.evidence || []).map(e => `${e.label}: ${e.detail}`).join(' | ')}`,
+      `Propuesta: ${c.proposal || ''}`,
+      `Riesgo: ${c.risk || ''}`,
+      `Importe: ${c.amount || 0}`,
+    ].join('\n');
+    try {
+      const response = await fetch(`${OLLAMA_URL}/api/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: LOCAL_MODEL, stream: false, messages: [{ role: 'system', content: 'Eres Mut. Explicas con precisión, sin inventar y sin ejecutar acciones.' }, { role: 'user', content: prompt }], options: { temperature: 0.2, num_ctx: 4096, num_predict: 180 } }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || `Ollama ${response.status}`);
+      const text = data.message?.content?.trim();
+      if (!text) throw new Error('El modelo no devolvió texto.');
+      if (!verifiedText(text, c)) return json(res, 422, { error: 'El modelo añadió cifras no verificadas. No se muestra el texto.' });
+      return json(res, 200, { text, model: LOCAL_MODEL });
+    } catch (error) {
+      return json(res, 503, { error: `Modelo local no disponible (${LOCAL_MODEL}): ${error.message}` });
+    }
   }
   if (url.pathname === '/api/icloud/connect' && req.method === 'POST') {
     const input = await body(req);
