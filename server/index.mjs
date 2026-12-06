@@ -7,8 +7,8 @@ import { ImapFlow } from 'imapflow';
 import { createDAVClient } from 'tsdav';
 import ICAL from 'ical.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
+const CURRENT_DIR = typeof __filename !== 'undefined' ? path.dirname(__filename) : path.dirname(fileURLToPath(import.meta.url));
+const ROOT = process.env.MUTA_ROOT || path.resolve(CURRENT_DIR, '..');
 const DIST = path.join(ROOT, 'dist');
 
 function loadEnv() {

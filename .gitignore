@@ -8,3 +8,6 @@ _*.py
 _*.cjs
 
 src-tauri/target/
+
+src-tauri/runtime/
+src-tauri/binaries/

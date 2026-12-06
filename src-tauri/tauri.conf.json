@@ -6,7 +6,7 @@
   "build": {
     "beforeDevCommand": "pnpm start",
     "devUrl": "http://127.0.0.1:4400",
-    "beforeBuildCommand": "pnpm build",
+    "beforeBuildCommand": "pnpm desktop:prepare",
     "frontendDist": "../dist"
   },
   "app": {
@@ -20,7 +20,8 @@
         "resizable": true,
         "center": true,
         "decorations": true,
-        "backgroundColor": "#f4f0e8"
+        "backgroundColor": "#f4f0e8",
+        "url": "http://127.0.0.1:4400"
       }
     ],
     "security": {
@@ -29,10 +30,26 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": [
+      "nsis"
+    ],
     "icon": [
       "icons/icon.png",
       "icons/icon.ico"
+    ],
+    "externalBin": [
+      "binaries/muta-server"
+    ],
+    "resources": [
+      "runtime/server.cjs",
+      "runtime/dist/assets/index-B0jFZP_d.js",
+      "runtime/dist/assets/index-DZ9IHFcC.css",
+      "runtime/dist/demo/nomina.csv",
+      "runtime/dist/fonts/space-grotesk.woff2",
+      "runtime/dist/index.html",
+      "runtime/dist/mut-face.png",
+      "runtime/dist/mut.png",
+      "runtime/dist/tuki.png"
     ]
   }
 }

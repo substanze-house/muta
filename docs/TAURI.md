@@ -1,28 +1,25 @@
 # Muta en Tauri
 
-## Qué se ha hecho
+## Estado
 
-- Shell Tauri 2 para la webapp Muta.
-- Ventana nativa de 1440×920.
-- Icono propio.
-- Instalador NSIS.
+La app de escritorio incluye su propio **sidecar**:
 
-## Desarrollo con conectores e IA
+- `muta-server.exe` (Node runtime + servidor bundleado).
+- `runtime/server.cjs`.
+- `runtime/dist` (UI).
+- El sidecar arranca al abrir Muta y se detiene al cerrar.
+- No hace falta tener Node instalado.
+
+## Desarrollo
 
 ```bash
-cd C:\SubstanzeHouse\muta-v1
 pnpm desktop
 ```
 
-`pnpm desktop` arranca el servicio local (`pnpm start`) y abre Tauri contra
-`http://127.0.0.1:4400`. En este modo funcionan:
+Arranca el servidor de desarrollo y abre Tauri en `http://127.0.0.1:4400`.
+En este modo el sidecar no se lanza; se usa el servidor local.
 
-- OAuth / iCloud.
-- Modelo local Qwen2.5-7B.
-- Demo de nómina.
-- Resto de la webapp.
-
-## Build de escritorio
+## Build
 
 ```bash
 pnpm desktop:build
@@ -31,24 +28,34 @@ pnpm desktop:build
 Genera:
 
 - `src-tauri/target/release/muta.exe`
-- `src-tauri/target/release/bundle/nsis/Muta_1.0.0_x64-setup.exe`
+- `src-tauri/target/release/bundle/nsis/Muta_1.0.0_x64-setup.exe` (~29,5 MB)
 
-## Límite actual
+El build:
 
-El `.exe` empaquetado sirve la UI estática. **No incluye el servicio Node**
-de conectores/IA. Por eso, en la app instalada:
+1. Compila la webapp.
+2. Bundlea `server/index.mjs` con esbuild.
+3. Copia `node.exe` como externalBin.
+4. Copia `server.cjs` y `dist` como recursos.
+5. Compila Tauri y NSIS.
 
-- La demo de nómina funciona.
-- Los conectores y el modelo local muestran “no disponible” hasta que se
-  empaquete el servicio como **sidecar**.
+## Qué funciona en la app instalada
 
-No se simula: si el servicio no está, la app lo dice.
+- Muta completa.
+- Demo de nómina.
+- Servicio de conectores (OAuth / iCloud).
+- Endpoint de redacción local.
 
-## Siguiente paso para un instalador completo
+## Requisitos
 
-1. Empaquetar `server/index.mjs` como sidecar (Node SEA o binario Rust).
-2. Arrancarlo desde Tauri al abrir la app.
-3. Servir la UI desde el sidecar o añadir un proxy local.
-4. Incluir el modelo en un instalador aparte, no en el `.exe`.
+- **WebView2** (incluido en Windows 10/11 modernos).
+- **Ollama** con `qwen2.5:7b-instruct-q5_K_M` para la redacción local.
+  El modelo pesa ~5,4 GB y **no** va dentro del instalador.
+- Para OAuth: `.env` con Client ID/Secret en la carpeta de la app o variables
+  de entorno del proceso. Sin credenciales, los botones quedan desactivados.
 
-El modelo Qwen2.5-7B pesa ~5,4 GB: no debe ir dentro del instalador de 3 MB.
+## Verificado
+
+- `muta.exe` empaquetado abre.
+- El sidecar arranca en `127.0.0.1:4400`.
+- `/api/health` responde `{"ok":true}`.
+- Sin servidor de desarrollo previo.
