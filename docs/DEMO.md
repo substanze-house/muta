@@ -1,29 +1,14 @@
 # Demo de Mut — cierre de nómina
 
-> Proceso real, datos de ejemplo etiquetados y reglas deterministas. Sin LLM decidiendo.
+> Un solo caso confirmado: **Marta Ruiz**. No se añaden empleados ni incidencias sin datos acordados.
 
-## Qué demuestra
-
-Una empresa puede ver el ciclo completo de un agente Mut:
-
-```
-CSV de nómina
-  → reglas
-  → evidencia
-  → propuesta
-  → aprobación humana
-  → auditoría
-```
-
-## Datos de la demo
+## Datos
 
 `public/demo/nomina.csv`:
 
 ```csv
 empleado,horas_contrato,horas_registradas,horas_pagadas,tarifa_hora,complemento_pagado,complemento_anterior
 Marta Ruiz,160,168,164,18,240,240
-Ana López,160,160,160,16,80,0
-Carlos Pérez,160,160,164,20,0,0
 ```
 
 ## Reglas
@@ -32,13 +17,15 @@ Carlos Pérez,160,160,164,20,0,0
 2. `horas_pagadas > horas_registradas` → pago de más.
 3. `complemento_pagado > 0 && complemento_anterior > 0` → posible duplicado.
 
+En este caso se activan la 1 y la 3.
+
 ## Resultado
 
-- **Marta:** faltan 4 h × 18 € = **72 €**; complemento duplicado = **240 €**.
-- **Carlos:** 4 h pagadas de más × 20 € = **80 €**.
-- **Total:** **392 €**.
-- **Incidencias:** 3 en 2 empleados.
-- **Riesgo:** Medio · 64/100.
+- **Horas:** 168 registradas / 164 pagadas → faltan 4 h × 18 € = **72 €**.
+- **Complemento:** 240 € este mes y 240 € el anterior → posible duplicado de **240 €**.
+- **Total:** **312 €**.
+- **Incidencias:** 2 en 1 empleada.
+- **Riesgo:** Medio · 48/100.
 - **Estado:** pendiente de aprobación humana.
 
 ## Cómo se ve
@@ -64,3 +51,16 @@ Carlos Pérez,160,160,164,20,0,0
 - No envía ni modifica datos.
 - No usa datos reales de empleados.
 - Las reglas se pueden ampliar, pero cada nueva regla debe ser explícita.
+
+## Para añadir otro caso
+
+Necesito los datos exactos y el resultado esperado:
+
+- empleado,
+- horas de contrato, registradas y pagadas,
+- tarifa,
+- complemento actual y anterior,
+- qué debería detectar Mut,
+- importe esperado.
+
+Sin eso, no se añade.

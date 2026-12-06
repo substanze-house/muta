@@ -388,7 +388,7 @@ function CompanyPage({ state, activeMut, cases, currentCase, onSelect, onCreateM
 
   const demoPanel = (
     <div className="demo-panel">
-      <div><p className="kicker">Demo del proceso</p><h2>Cierre de nómina · septiembre</h2><p>3 empleados · 3 reglas deterministas · evidencia trazable · aprobación humana.</p></div>
+      <div><p className="kicker">Demo del proceso</p><h2>Cierre de nómina · ejemplo</h2><p>CSV de ejemplo · reglas deterministas · evidencia trazable · aprobación humana.</p></div>
       <div className="demo-actions"><button className="primary" type="button" onClick={onRunDemo}>Ejecutar demo</button><button className="button" type="button" onClick={onHow}>Cómo se construyó</button></div>
     </div>
   );

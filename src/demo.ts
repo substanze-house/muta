@@ -79,11 +79,11 @@ export function analyzePayroll(rows: PayrollRow[]): DemoResult {
   }
 
   const employees = [...affected];
-  const riskScore = Math.min(90, 20 + evidence.length * 8 + (amount > 300 ? 20 : 0));
+  const riskScore = Math.min(90, 16 + evidence.length * 8 + (amount > 300 ? 16 : 0));
   const level = riskScore >= 65 ? 'Alto' : riskScore >= 40 ? 'Medio' : 'Bajo';
 
   return {
-    title: 'Cierre de nómina · septiembre 2026',
+    title: 'Cierre de nómina · ejemplo',
     summary: evidence.length
       ? `${evidence.length} incidencias en ${employees.length} ${employees.length === 1 ? 'empleado' : 'empleados'}: ${employees.join(', ')}.`
       : 'Sin incidencias con las reglas actuales.',
