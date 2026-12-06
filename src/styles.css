@@ -120,3 +120,23 @@ h2{font-size:26px;line-height:1;letter-spacing:-.04em;margin:0;font-weight:500}h
 .icloud-form input { border: 1px solid var(--line); background: var(--paper); border-radius: 5px; padding: 8px 9px; font-size: 11px; }
 .conn-message { font-size: 10px; color: var(--celeste); margin: 8px 0 0; line-height: 1.5; }
 .conn-actions a.primary { text-decoration: none; display: inline-flex; align-items: center; }
+
+
+.demo-panel { display: flex; justify-content: space-between; align-items: center; gap: 18px; border: 1px solid color-mix(in srgb, var(--celeste) 25%, var(--line)); background: color-mix(in srgb, var(--celeste) 5%, var(--paper2)); padding: 14px 16px; margin-bottom: 18px; }
+.demo-panel h2 { font-size: 20px; margin: 2px 0 3px; }
+.demo-panel p:not(.kicker) { margin: 0; color: var(--graphite); font-size: 10.5px; }
+.demo-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.how-flow { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 8px; margin-bottom: 18px; }
+.how-step { border: 1px solid var(--line); background: var(--paper2); padding: 12px; }
+.how-step span { font: 9px var(--mono); color: var(--celeste); }
+.how-step b { display: block; font-size: 12px; margin: 5px 0 4px; }
+.how-step p { margin: 0; color: var(--graphite); font-size: 9.5px; line-height: 1.5; }
+.how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.rules { list-style: none; padding: 0; margin: 8px 0; }
+.rules li { border-top: 1px solid var(--line); padding: 8px 0; font-size: 10.5px; }
+.rules code { display: block; font: 9px var(--mono); color: var(--celeste); margin-bottom: 3px; }
+.rules span { color: var(--graphite); }
+.built-quote { border-left: 2px solid var(--celeste); background: color-mix(in srgb, var(--celeste) 5%, var(--paper2)); padding: 12px; font-size: 15px; letter-spacing: -.02em; margin-top: 10px; }
+.code { border: 1px solid var(--line); background: var(--paper); padding: 10px; font: 9.5px/1.6 var(--mono); color: var(--ink); overflow: auto; }
+.how-page a { color: var(--celeste); }
+@media(max-width:1000px){.how-flow{grid-template-columns:1fr 1fr}.how-grid{grid-template-columns:1fr}.demo-panel{align-items:flex-start;flex-direction:column}}

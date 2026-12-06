@@ -8,6 +8,8 @@
 
 **Revisores:** empezad por [docs/REVIEW.md](docs/REVIEW.md) · [SECURITY.md](SECURITY.md).
 
+**Demo de Mut:** Muta empresa → **Ejecutar demo** (cierre de nómina). Ver [docs/DEMO.md](docs/DEMO.md).
+
 ![Mi día](shot-day.png)
 
 ## Ejecutar

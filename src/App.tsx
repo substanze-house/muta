@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { KEY, initial, load } from './store';
 import type { CalendarEvent, Case, MailMessage, Mut, State, Task, Tuki } from './types';
+import { runPayrollDemo } from './demo';
 import './styles.css';
 
-type Page = 'day' | 'company' | 'agents' | 'connectors' | 'settings';
+type Page = 'day' | 'company' | 'agents' | 'connectors' | 'how' | 'settings';
 
 const uid = (prefix: string) => `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 
@@ -89,6 +90,34 @@ export default function App() {
     }
   }
 
+  async function runDemo() {
+    const response = await fetch('/demo/nomina.csv');
+    if (!response.ok) return;
+    const result = runPayrollDemo(await response.text());
+    const mut: Mut = activeMut ?? {
+      id: uid('mut'),
+      kind: 'mut',
+      name: 'Cierre de nómina (demo)',
+      job: 'Revisar el cierre mensual y preparar incidencias para RRHH.',
+      approver: 'Marta Ruiz · RRHH',
+      rules: result.rules,
+      createdAt: Date.now(),
+    };
+    const created: Case = {
+      id: uid('case'), mutId: mut.id, title: result.title, summary: result.summary, evidence: result.evidence,
+      proposal: result.proposal, risk: result.risk, amount: result.amount, status: 'pending', createdAt: Date.now(),
+    };
+    setState(prev => ({
+      ...prev,
+      muts: activeMut ? prev.muts : [mut, ...prev.muts],
+      activeMutId: mut.id,
+      cases: [created, ...prev.cases],
+      audits: [{ id: uid('aud'), at: Date.now(), actor: mut.name, action: 'Demo de nómina ejecutada', detail: `${result.rows} filas · ${result.evidence.length} incidencias` }, ...prev.audits],
+    }));
+    setSelectedCase(created.id);
+    setPage('company');
+  }
+
   function importMessages(items: MailMessage[]) {
     setState(prev => { const seen = new Set(prev.messages.map(m => m.id)); const fresh = items.filter(m => !seen.has(m.id)); return { ...prev, messages: [...fresh, ...prev.messages], audits: [{ id: uid('aud'), at: Date.now(), actor: 'Tuki', action: 'Correo importado', detail: `${fresh.length} mensajes` }, ...prev.audits] }; });
   }
@@ -128,11 +157,12 @@ export default function App() {
 
       <main className="main">
         <header className="topbar">
-          <span className="crumb">Muta <b>/</b> {page === 'day' ? 'Mi día' : page === 'company' ? 'Muta empresa' : page === 'agents' ? 'Agentes' : page === 'connectors' ? 'Conectores' : 'Ajustes'}</span>
+          <span className="crumb">Muta <b>/</b> {page === 'day' ? 'Mi día' : page === 'company' ? 'Muta empresa' : page === 'agents' ? 'Agentes' : page === 'connectors' ? 'Conectores' : page === 'how' ? 'Cómo se construyó' : 'Ajustes'}</span>
           <span className="top-right">{page === 'day' || page === 'connectors' ? <>{state.tuki?.name ?? 'Tuki'} <i className="human">local</i></> : <>{activeMut?.approver ?? 'Sin Mut'} <i className="human">humano</i></>}</span>
         </header>
 
         {page === 'day' && <DayPage state={state} onAddTask={addTask} onToggleTask={toggleTask} onCreateTuki={() => setShowTuki(true)} />}
+        {page === 'how' && <HowBuiltPage onBack={() => setPage('company')} />}
         {page === 'company' && (
           <CompanyPage
             state={state}
@@ -144,6 +174,8 @@ export default function App() {
             onSelectMut={activeMutId => setState(prev => ({ ...prev, activeMutId }))}
             onCreateCase={createCase}
             onDecide={decide}
+            onRunDemo={runDemo}
+            onHow={() => setPage('how')}
           />
         )}
         {page === 'agents' && <AgentsPage state={state} onTuki={() => setShowTuki(true)} onMut={() => setShowMut(true)} />}
@@ -338,7 +370,7 @@ function DayPage({ state, onAddTask, onToggleTask, onCreateTuki }: { state: Stat
   );
 }
 
-function CompanyPage({ state, activeMut, cases, currentCase, onSelect, onCreateMut, onSelectMut, onCreateCase, onDecide }: {
+function CompanyPage({ state, activeMut, cases, currentCase, onSelect, onCreateMut, onSelectMut, onCreateCase, onDecide, onRunDemo, onHow }: {
   state: State;
   activeMut?: Mut;
   cases: Case[];
@@ -348,12 +380,21 @@ function CompanyPage({ state, activeMut, cases, currentCase, onSelect, onCreateM
   onSelectMut: (id: string) => void;
   onCreateCase: (input: Omit<Case, 'id' | 'createdAt' | 'status' | 'mutId'>) => void;
   onDecide: (id: string, status: 'approved' | 'rejected') => void;
+  onRunDemo: () => void;
+  onHow: () => void;
 }) {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ title: '', summary: '', proposal: '', risk: '', amount: '', evidence: '' });
 
+  const demoPanel = (
+    <div className="demo-panel">
+      <div><p className="kicker">Demo del proceso</p><h2>Cierre de nómina · septiembre</h2><p>3 empleados · 3 reglas deterministas · evidencia trazable · aprobación humana.</p></div>
+      <div className="demo-actions"><button className="primary" type="button" onClick={onRunDemo}>Ejecutar demo</button><button className="button" type="button" onClick={onHow}>Cómo se construyó</button></div>
+    </div>
+  );
+
   if (!activeMut) {
-    return <section className="page"><div className="empty"><h1>Crea tu primer Mut.</h1><p>Un Mut es un agente de empresa con encargo, reglas y aprobador.</p><button className="primary" onClick={onCreateMut}>Crear Mut</button></div></section>;
+    return <section className="page">{demoPanel}<div className="empty"><h1>Crea tu primer Mut.</h1><p>Un Mut es un agente de empresa con encargo, reglas y aprobador. O prueba el proceso de nómina con datos de demostración.</p><div className="actions"><button className="primary" onClick={onCreateMut}>Crear Mut</button><button className="button" type="button" onClick={onRunDemo}>Probar demo</button></div></div></section>;
   }
 
   function submit(event: FormEvent) {
@@ -375,13 +416,15 @@ function CompanyPage({ state, activeMut, cases, currentCase, onSelect, onCreateM
     <section className="page">
       <header className="page-head"><div><p className="kicker">Agentes de empresa</p><h1>Casos</h1><p>{activeMut.name} · {activeMut.approver}</p></div><div className="actions"><select value={activeMut.id} onChange={event => onSelectMut(event.target.value)}>{state.muts.map(mut => <option key={mut.id} value={mut.id}>{mut.name}</option>)}</select><button className="button" type="button" onClick={() => setShowForm(open => !open)}>Nuevo caso</button></div></header>
 
+      {demoPanel}
+
       {showForm && <form className="case-form" onSubmit={submit}><label className="field">Título<input value={form.title} onChange={event => setForm({ ...form, title: event.target.value })} required /></label><label className="field">Qué ha pasado<textarea rows={2} value={form.summary} onChange={event => setForm({ ...form, summary: event.target.value })} /></label><label className="field">Propuesta<textarea rows={2} value={form.proposal} onChange={event => setForm({ ...form, proposal: event.target.value })} /></label><div className="two"><label className="field">Riesgo<input value={form.risk} onChange={event => setForm({ ...form, risk: event.target.value })} /></label><label className="field">Importe<input type="number" value={form.amount} onChange={event => setForm({ ...form, amount: event.target.value })} /></label></div><label className="field">Evidencia, una por línea<textarea rows={3} value={form.evidence} onChange={event => setForm({ ...form, evidence: event.target.value })} /></label><button className="primary" type="submit">Preparar caso</button></form>}
 
       <div className="cases">
         <div className="queue">
-          {cases.length ? cases.map(item => <button key={item.id} className="queue-item" data-active={currentCase?.id === item.id} type="button" onClick={() => onSelect(item.id)}><div><b>{item.title}</b><span className={`status ${item.status}`}>{item.status === 'pending' ? 'Pendiente' : item.status === 'approved' ? 'Aprobado' : 'Rechazado'}</span></div><p>{item.summary}</p><small>{item.amount.toFixed(2)} € · {item.evidence.length} evidencias</small></button>) : <p className="fine">Sin casos. Crea el primero.</p>}
+          {cases.length ? cases.map(item => <button key={item.id} className="queue-item" data-active={currentCase?.id === item.id} type="button" onClick={() => onSelect(item.id)}><div><b>{item.title}</b><span className={`status ${item.status}`}>{item.status === 'pending' ? 'Pendiente' : item.status === 'approved' ? 'Aprobado' : 'Rechazado'}</span></div><p>{item.summary}</p><small>{item.amount.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} € · {item.evidence.length} evidencias</small></button>) : <p className="fine">Sin casos. Crea el primero.</p>}
         </div>
-        {currentCase && <article className="case-detail"><p className="kicker">Caso preparado</p><h2>{currentCase.title}</h2><div className="case-meta"><span>{currentCase.status === 'pending' ? 'Pendiente' : currentCase.status === 'approved' ? 'Aprobado' : 'Rechazado'}</span><b>{currentCase.amount.toFixed(2)} €</b></div><h3>Qué pasó</h3><p>{currentCase.summary}</p><h3>Evidencia</h3>{currentCase.evidence.map((item, index) => <div className="evidence" key={index}><b>{item.label}</b><span>{item.detail}</span></div>)}<h3>Propuesta</h3><p className="proposal">{currentCase.proposal}</p><h3>Riesgo</h3><p className="fine">{currentCase.risk}</p>{currentCase.status === 'pending' ? <div className="actions"><button className="primary" type="button" onClick={() => onDecide(currentCase.id, 'approved')}>Aprobar</button><button className="button" type="button" onClick={() => onDecide(currentCase.id, 'rejected')}>Rechazar</button></div> : <p className="fine">Decidido.</p>}</article>}
+        {currentCase && <article className="case-detail"><p className="kicker">Caso preparado</p><h2>{currentCase.title}</h2><div className="case-meta"><span className={`status ${currentCase.status}`}>{currentCase.status === 'pending' ? 'Pendiente' : currentCase.status === 'approved' ? 'Aprobado' : 'Rechazado'}</span><b>{currentCase.amount.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €</b></div><h3>Qué pasó</h3><p>{currentCase.summary}</p><h3>Evidencia</h3>{currentCase.evidence.map((item, index) => <div className="evidence" key={index}><b>{item.label}</b><span>{item.detail}</span></div>)}<h3>Propuesta</h3><p className="proposal">{currentCase.proposal}</p><h3>Riesgo</h3><p className="fine">{currentCase.risk}</p>{currentCase.status === 'pending' ? <div className="actions"><button className="primary" type="button" onClick={() => onDecide(currentCase.id, 'approved')}>Aprobar</button><button className="button" type="button" onClick={() => onDecide(currentCase.id, 'rejected')}>Rechazar</button></div> : <p className="fine">Decidido.</p>}</article>}
       </div>
     </section>
   );
@@ -540,6 +583,40 @@ function ConnectorsPage({ state, onMail, onCalendar, providers, onPull }: {
         <article className="connector soon"><div className="connector-head"><span className="conn-icon">◎</span><div><h3>WhatsApp</h3><p>Cloud API oficial</p></div><span className="pill">próximo</span></div><p className="fine">Resumen de grupos y borradores. Nada de WhatsApp Web ni envío masivo.</p></article>
         <article className="connector soon"><div className="connector-head"><span className="conn-icon">◌</span><div><h3>Voz</h3><p>Llamarte con un resumen</p></div><span className="pill">próximo</span></div><p className="fine">Llamada al usuario, no a terceros. Requiere consentimiento y telefonía.</p></article>
       </div>
+    </section>
+  );
+}
+
+function HowBuiltPage({ onBack }: { onBack: () => void }) {
+  const steps = [
+    ['01', 'Fuente', 'CSV de nómina con horas, tarifa y complementos. En la demo está etiquetado como ejemplo.'],
+    ['02', 'Reglas', 'Horas pagadas de menos, horas pagadas de más y complemento duplicado.'],
+    ['03', 'Evidencia', 'Cada incidencia muestra empleado, dato, esperado, real y cálculo.'],
+    ['04', 'Propuesta', 'Mut propone regularizar el importe; no toca la nómina.'],
+    ['05', 'Aprobación', 'Una persona de RRHH aprueba o rechaza. Queda registrado.'],
+    ['06', 'Auditoría', 'Quién ejecutó, qué regla saltó y qué se decidió.'],
+  ];
+  return (
+    <section className="page how-page">
+      <header className="page-head"><div><p className="kicker">Mut · cómo se construyó</p><h1>Cómo se construyó.</h1><p>Un proceso real, reglas deterministas y una aprobación humana. Sin caja negra.</p></div><button className="button" type="button" onClick={onBack}>Volver a casos</button></header>
+      <div className="how-flow">
+        {steps.map(([n, title, text]) => <div className="how-step" key={n}><span>{n}</span><b>{title}</b><p>{text}</p></div>)}
+      </div>
+      <div className="how-grid">
+        <div className="card"><h3>Las reglas</h3><ul className="rules"><li><code>horas_pagadas &lt; horas_registradas</code><span>Falta pago: diferencia × tarifa.</span></li><li><code>horas_pagadas &gt; horas_registradas</code><span>Pago de más: diferencia × tarifa.</span></li><li><code>complemento_pagado &gt; 0 && anterior &gt; 0</code><span>Posible duplicado del complemento.</span></li></ul><p className="fine">Son reglas explícitas; se pueden leer, discutir y cambiar por RRHH.</p></div>
+        <div className="card"><h3>Qué ve el aprobador</h3><p className="fine">No ve una “respuesta de IA”. Ve evidencia, importe, riesgo y la frase “no se modifica nada hasta tu OK”.</p><div className="built-quote">La evidencia va al lado de la decisión.</div></div>
+      </div>
+      <div className="how-grid">
+        <div className="card"><h3>Arquitectura de la demo</h3><pre className="code">{`CSV
+  ↓ parsePayrollCsv()
+reglas deterministas
+  ↓ analyzePayroll()
+Caso + evidencia + propuesta
+  ↓ aprobación humana
+Auditoría`}</pre></div>
+        <div className="card"><h3>Qué no es</h3><ul className="rules"><li>No es un chat.</li><li>No usa un LLM para decidir.</li><li>No inventa empleados ni importes.</li><li>No modifica la nómina.</li></ul><p className="fine">El CSV de la demo es un ejemplo; los datos reales los pondría la empresa.</p></div>
+      </div>
+      <p className="fine">Código y límites: <a href="https://github.com/substanze-house/muta" target="_blank" rel="noreferrer">substanze-house/muta</a>.</p>
     </section>
   );
 }
