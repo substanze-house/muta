@@ -46,7 +46,7 @@ pnpm start        # app + servicio de conectores en http://127.0.0.1:4400
 - Si faltan credenciales, los botones quedan desactivados. No se simula una conexión.
 - Solo lectura: no envía correo ni modifica calendarios.
 
-## IA local
+## Tauri\n\n- Shell de escritorio en `src-tauri`.\n- Desarrollo completo: `pnpm desktop` (arranca servicio local + Tauri).\n- Build: `pnpm desktop:build`.\n- Instalador: `src-tauri/target/release/bundle/nsis/Muta_1.0.0_x64-setup.exe`.\n- Límite: el `.exe` empaquetado no incluye aún el sidecar de conectores/IA. Ver [docs/TAURI.md](docs/TAURI.md).\n\n## IA local
 
 - Modelo residente: **Qwen2.5-7B-Instruct Q5_K_M** en Ollama.
 - `LOCAL_MODEL` configurable en `.env`.

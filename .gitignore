@@ -6,3 +6,5 @@ dist/
 
 _*.py
 _*.cjs
+
+src-tauri/target/
