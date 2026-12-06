@@ -22,9 +22,9 @@ Los dos se crean desde la interfaz. No hay agentes de fábrica.
 | Casos de Mut | Implementado | Evidencia, propuesta, riesgo, aprobación |
 | Correo `.eml` | Implementado | Conectores |
 | Calendario `.ics` | Implementado | Conectores |
-| Google OAuth | Diseñado, no activo | `docs/OAUTH-SETUP.md` |
-| Microsoft OAuth | Diseñado, no activo | `docs/OAUTH-SETUP.md` |
-| iCloud IMAP/CalDAV | Diseñado, no activo | `docs/OAUTH-SETUP.md` |
+| Google OAuth | Implementado; requiere credenciales | `server/index.mjs` |
+| Microsoft OAuth | Implementado; requiere credenciales | `server/index.mjs` |
+| iCloud IMAP/CalDAV | Implementado; requiere contraseña de aplicación | `server/index.mjs` |
 | WhatsApp / voz | Roadmap | — |
 | LLM redactando | Roadmap | — |
 
@@ -41,7 +41,7 @@ Muta (React + Vite)
 ```
 
 - Persistencia local en `localStorage`.
-- Sin backend en esta versión.
+- Backend local solo para conectores; sin servicio en la nube.
 - Sin telemetría.
 - Sin claves ni secretos en el repositorio.
 
@@ -51,7 +51,7 @@ Muta (React + Vite)
 - No hay `service account` ni acceso directo a ERP/DB.
 - Tuki no ve datos de empresa en el diseño.
 - Las notificaciones dependen del permiso del navegador.
-- OAuth no está activo; no se simula una conexión.
+- OAuth está implementado, pero sin credenciales no se activa. No se simula una conexión.
 
 Ver [SECURITY.md](../SECURITY.md).
 

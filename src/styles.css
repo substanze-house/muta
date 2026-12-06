@@ -114,3 +114,9 @@ h2{font-size:26px;line-height:1;letter-spacing:-.04em;margin:0;font-weight:500}h
 .digest-row b { min-width: 70px; font-weight: 550; }
 .digest-row span { color: var(--graphite); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media(max-width:1000px){.connector-grid,.digest{grid-template-columns:1fr}}
+
+
+.icloud-form { display: grid; gap: 6px; margin: 10px 0; }
+.icloud-form input { border: 1px solid var(--line); background: var(--paper); border-radius: 5px; padding: 8px 9px; font-size: 11px; }
+.conn-message { font-size: 10px; color: var(--celeste); margin: 8px 0 0; line-height: 1.5; }
+.conn-actions a.primary { text-decoration: none; display: inline-flex; align-items: center; }

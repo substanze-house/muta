@@ -26,11 +26,23 @@ pnpm preview
 - **Crea tu Mut** desde Muta empresa o Agentes.
 - **Mi día**: tareas, horas y aviso de prueba con la Notification API.
 - **Casos**: crear caso, evidencia, propuesta, riesgo, aprobar o rechazar.
-- **Agentes**: Tuki y Muts en una sola lista, con sus retratos.\n- **Conectores**: correo (.eml) y calendario (.ics) reales, con digest en Mi día.\n- **Diseño de Mut**: render canónico de cerámica, sonrisa y núcleo celeste; no un icono “M”.
+- **Agentes**: Tuki y Muts en una sola lista, con sus retratos.\n- **Conectores**: correo y calendario reales con Google/Microsoft OAuth, iCloud IMAP/CalDAV y archivos .eml/.ics.\n- **Diseño de Mut**: render canónico de cerámica, sonrisa y núcleo celeste; no un icono “M”.
 - Persistencia local en `localStorage` (`muta-v1`).
 - Sin agentes de fábrica: si no hay Tuki/Mut, la app pide crearlos.
 
 ![Caso preparado](shot-case.png)
+
+## Conectores reales
+
+```bash
+pnpm build
+pnpm start        # app + servicio de conectores en http://127.0.0.1:4400
+```
+
+- Google y Microsoft: rellena `.env` con Client ID/Secret y reinicia. Ver `docs/OAUTH-SETUP.md`.
+- iCloud: Apple ID + contraseña de aplicación en la propia UI. No se guarda en el navegador.
+- Si faltan credenciales, los botones quedan desactivados. No se simula una conexión.
+- Solo lectura: no envía correo ni modifica calendarios.
 
 ## Verificado
 
