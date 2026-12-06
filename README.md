@@ -1,8 +1,12 @@
 # Muta v1.0
 
+> **Estado:** `v1.0.0-review` · repositorio público para revisión de empresas.
+>
 > La webapp. Dentro viven dos agentes: **Tuki** (personal) y **Mut** (empresa).
 >
 > Muta es un producto separado de **Substanze House**, el harness integral. Cada uno tiene su repositorio.
+
+**Revisores:** empezad por [docs/REVIEW.md](docs/REVIEW.md) · [SECURITY.md](SECURITY.md).
 
 ![Mi día](shot-day.png)
 
