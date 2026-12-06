@@ -1,6 +1,8 @@
 # Muta v1.0
 
 > La webapp. Dentro viven dos agentes: **Tuki** (personal) y **Mut** (empresa).
+>
+> Muta es un producto separado de **Substanze House**, el harness integral. Cada uno tiene su repositorio.
 
 ![Mi día](shot-day.png)
 
