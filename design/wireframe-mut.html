@@ -1,0 +1,52 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="wireframe.css"><title>Muta — Mut IT</title>
+<style>
+.mut-grid{display:grid;grid-template-columns:310px minmax(0,1fr) 300px;gap:0;height:calc(1000px - 52px);overflow:hidden}
+.incidents{border-right:1px solid var(--line);padding:18px 14px;overflow:hidden}
+.incidents h2{font-size:19px;margin-bottom:3px}.incidents p{font-size:9.5px;color:var(--graphite);margin:0 0 14px}
+.inc{display:block;border-top:1px solid var(--line);padding:10px 2px;text-decoration:none;color:var(--ink)}
+.inc.on{background:var(--paper2);border-left:2px solid var(--celeste);padding-left:8px}
+.inc b{display:block;font-size:11px;font-weight:550}.inc span{display:block;font:8px var(--mono);color:var(--graphite);margin-top:3px}.inc em{font-style:normal;color:var(--celeste)}
+.detail{padding:24px 28px;overflow:hidden;border-right:1px solid var(--line)}
+.detail h1{font-size:38px}.badges{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}.badge{border:1px solid var(--line);border-radius:99px;padding:3px 8px;font:8px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--graphite)}.badge.blue{color:var(--celeste);border-color:color-mix(in srgb,var(--celeste) 30%,var(--line));background:color-mix(in srgb,var(--celeste) 6%,transparent)}
+.detail h3{font:8.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--graphite);margin:18px 0 6px;border-top:1px solid var(--line);padding-top:14px}
+.detail p{font-size:11.5px;line-height:1.6;margin:0}
+.proc{border:1px solid var(--line);background:var(--paper2);padding:10px 12px;margin-top:6px;font-size:10.5px}.proc b{color:var(--celeste);font-family:var(--mono);font-size:9px}.proc ol{margin:6px 0 0;padding-left:16px;color:var(--graphite)}
+.proposal{border-left:2px solid var(--celeste);background:color-mix(in srgb,var(--celeste) 5%,var(--paper2));padding:10px 12px;font-size:11px;line-height:1.55}
+.approve{display:flex;gap:7px;margin-top:14px}.btn{border:1px solid var(--line);background:var(--paper2);border-radius:6px;padding:8px 11px;font-size:10px}.btn.primary{background:var(--celeste);border-color:var(--celeste);color:#fff}
+.context{padding:22px 18px;background:var(--paper2);overflow:hidden}.context h3{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--graphite);margin:0 0 8px}.context .card{margin-bottom:12px}.context .fine{font-size:9.5px;line-height:1.55;color:var(--graphite)}.context b{font-weight:550}
+.tuki-orb{position:absolute;right:20px;bottom:18px}
+</style></head><body><div class="app">
+  <aside class="rail">
+    <div class="brand"><span class="mark"><i></i></span><span class="word">muta<b>.</b></span></div>
+    <div class="org"><span>Empresa</span><b>Aurora Suministros</b></div>
+    <nav class="nav"><a href="#">Mapa de agentes</a><a class="on" href="#">IT · Mut</a><a href="#">Procedimientos</a><a href="#">Conectores</a><a href="#">Ajustes</a></nav>
+    <div class="railfoot"><span>Mut de IT</span><span>v2</span></div>
+  </aside>
+  <main class="main"><div class="top"><span class="crumb">Muta <b>/</b> IT <b>/</b> Incidencia</span><span class="right">Iván Castro · IT</span></div>
+    <div class="mut-grid">
+      <div class="incidents"><h2>Incidencias</h2><p>Enrutadas por el Mut de triaje</p>
+        <a class="inc on" href="#"><b>Cambio de puesto · Marta Ruiz</b><span><em>IT 0.92</em> · ERP</span></a>
+        <a class="inc" href="#"><b>Acceso VPN bloqueado</b><span>IT 0.88 · Red</span></a>
+        <a class="inc" href="#"><b>Equipo nuevo sin asignar</b><span>IT 0.71 · Activos</span></a>
+        <a class="inc" href="#"><b>Licencia caducada</b><span>IT 0.64 · Software</span></a>
+        <a class="inc" href="#"><b>Sin clasificar</b><span>Revisión humana</span></a>
+      </div>
+      <div class="detail">
+        <p class="kicker">Incidencia enrutada</p><h1>Marta Ruiz no puede entrar al ERP.</h1>
+        <div class="badges"><span class="badge blue">IT 0.92</span><span class="badge">RRHH 0.41</span><span class="badge">Pendiente</span><span class="badge">SLA 4 h</span></div>
+        <h3>Qué ha pasado</h3><p>Marta cambió de puesto el lunes. El ERP sigue con el rol anterior y el acceso está bloqueado. RRHH confirma el cambio; IT debe ajustar el rol.</p>
+        <h3>Procedimiento aplicado</h3>
+        <div class="proc"><b>alta_cambio_puesto · v3</b><ol><li>Validar cambio con RRHH.</li><li>Retirar rol anterior.</li><li>Asignar rol de Analista de Compras.</li><li>Confirmar acceso y registrar.</li></ol></div>
+        <h3>Propuesta de Mut</h3><div class="proposal">Actualizar el rol de Marta a <b>Analista de Compras</b>, retirar el acceso de <b>Administración</b> y asignarle el equipo de la sede 2. No se ejecuta hasta tu OK.</div>
+        <div class="approve"><button class="btn primary">Aprobar y ejecutar</button><button class="btn">Pedir más datos</button><button class="btn">Escalar</button></div>
+      </div>
+      <aside class="context">
+        <h3>Por qué IT</h3><div class="card"><div class="fine"><b>Metadatos:</b> sistema ERP, cola de accesos.<br><b>Disparador:</b> cambio de puesto + error de rol.<br><b>Procedimiento:</b> alta_cambio_puesto.<br><b>Confianza:</b> 0.92.</div></div>
+        <h3>Normativa</h3><div class="card"><div class="fine">“Todo cambio de puesto requiere retirar el rol anterior antes de asignar el nuevo.”<br><br>Política de accesos · v5</div></div>
+        <h3>Mut de triaje</h3><div class="card"><div class="fine">Enrutado a IT el 09:42. RRHH notificado como dependencia. El triaje no ve la nómina ni el salario.</div></div>
+      </aside>
+    </div>
+  </main>
+</div>
+<div class="tuki-orb"><img src="../public/tuki.png" alt="Tuki"><div><b>Tuki</b><span>Personal · no ve esto</span></div></div>
+</body></html>

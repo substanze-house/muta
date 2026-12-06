@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="wireframe.css"><title>Muta — Tuki</title>
+<style>
+.stage{position:absolute;inset:0;filter:blur(7px);opacity:.55;pointer-events:none}.stage .app{display:grid;grid-template-columns:232px 1fr;height:1000px}
+.scrim{position:absolute;inset:0;background:color-mix(in srgb,var(--paper) 45%,transparent)}
+.tuki{position:absolute;right:64px;top:70px;width:520px;background:var(--paper2);border:1px solid var(--line);box-shadow:0 30px 80px rgb(11 18 32 / .22);z-index:10}
+.tuki-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}.tuki-head img{width:44px;height:44px;object-fit:contain}.tuki-head b{display:block;font-size:15px;font-weight:550}.tuki-head span{display:block;font:8px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--graphite)}.tuki-head i{margin-left:auto;font:8px var(--mono);text-transform:uppercase;color:#4d7a58;border:1px solid #c9d8c1;border-radius:99px;padding:2px 7px;background:#eef4ea}
+.tuki-body{padding:16px}.tuki-body p{font-size:12px;line-height:1.6;margin:0 0 10px}.tuki-body .muted{font-size:10px;color:var(--graphite)}
+.msg{border:1px solid var(--line);background:var(--paper);padding:9px 10px;margin:7px 0;font-size:11px;line-height:1.55}.msg b{color:var(--celeste)}
+.memory{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}.memory span{border:1px solid var(--line);border-radius:99px;padding:3px 7px;font:8px var(--mono);text-transform:uppercase;color:var(--graphite)}
+.private{display:flex;gap:7px;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:9.5px;color:var(--graphite);line-height:1.5}.private b{color:var(--ink);font-weight:550}
+.composer{display:flex;gap:7px;border-top:1px solid var(--line);padding:11px 14px;align-items:center}.composer span{flex:1;color:#9a8f80;font-size:11px}.composer button{width:28px;height:28px;border-radius:50%;border:0;background:var(--glaciar);font-size:14px}
+</style></head><body>
+<div class="stage"><div class="app"><aside class="rail"><div class="brand"><span class="mark"><i></i></span><span class="word">muta<b>.</b></span></div><div class="org"><span>Empresa</span><b>Aurora</b></div><nav class="nav"><a class="on">Mapa</a><a>Incidencias</a><a>Procedimientos</a></nav></aside><main class="main"><div class="top"><span class="crumb">Muta / Mapa</span></div><div class="page"><h1>Quién trabaja hoy.</h1><p class="lede">Los agentes de Aurora: un Mut de triaje y cuatro Muts de departamento.</p></div></main></div></div>
+<div class="scrim"></div>
+<div class="tuki">
+  <div class="tuki-head"><img src="../public/tuki.png" alt="Tuki"><div><b>Tuki</b><span>Asistente personal · Ana</span></div><i>solo local</i></div>
+  <div class="tuki-body">
+    <p>Buenos días, Ana. He visto que tienes la mañana llena. Te he dejado lo importante arriba y lo demás en silencio.</p>
+    <div class="msg"><b>Hoy:</b> reunión con Delta a las 10:30; respuesta a Marta antes de las 12:00; llamada a Luis a las 16:00.</div>
+    <div class="msg"><b>Idea:</b> el proyecto de reposición de stock se repite cada mes. ¿Quieres que prepare una propuesta para hablarlo con Diego?</div>
+    <div class="memory"><span>Prefiere mañanas sin reuniones</span><span>Delta = prioridad</span><span>No avisar después de 22:00</span></div>
+    <div class="private"><span>▣</span><div><b>Tuki no ve los datos de Muta empresa.</b><br>Ni incidencias, ni procedimientos, ni el ERP. Solo tu día y tus canales personales.</div></div>
+  </div>
+  <div class="composer"><span>Pídele algo a Tuki…</span><button>↑</button></div>
+</div>
+</body></html>

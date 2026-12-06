@@ -6,7 +6,7 @@
 >
 > Muta es un producto separado de **Substanze House**, el harness integral. Cada uno tiene su repositorio.
 
-**Revisores:** empezad por [docs/REVIEW.md](docs/REVIEW.md) · [SECURITY.md](SECURITY.md).
+**Diseño v2:** [blueprint](docs/BLUEPRINT.md) · [wireframes](design/wireframe-home.png)`n`n**Revisores:** empezad por [docs/REVIEW.md](docs/REVIEW.md) · [SECURITY.md](SECURITY.md).
 
 **Demo de Mut:** Muta empresa → **Ejecutar demo** (cierre de nómina). Ver [docs/DEMO.md](docs/DEMO.md).
 
