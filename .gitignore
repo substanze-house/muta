@@ -3,3 +3,6 @@ dist/
 *.local
 
 .env
+
+_*.py
+_*.cjs
