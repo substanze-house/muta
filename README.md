@@ -1,0 +1,47 @@
+# Muta v1.0
+
+> La webapp. Dentro viven dos agentes: **Tuki** (personal) y **Mut** (empresa).
+
+![Mi día](shot-day.png)
+
+## Ejecutar
+
+```bash
+pnpm install
+pnpm dev        # http://127.0.0.1:4400
+pnpm build
+pnpm preview
+```
+
+## Qué hay
+
+- **Muta** como shell única; no hay apps separadas.
+- **Crea tu Tuki** desde el rail o el primer arranque.
+- **Crea tu Mut** desde Muta empresa o Agentes.
+- **Mi día**: tareas, horas y aviso de prueba con la Notification API.
+- **Casos**: crear caso, evidencia, propuesta, riesgo, aprobar o rechazar.
+- **Agentes**: Tuki y Muts en una sola lista, con sus retratos.\n- **Conectores**: correo (.eml) y calendario (.ics) reales, con digest en Mi día.\n- **Diseño de Mut**: render canónico de cerámica, sonrisa y núcleo celeste; no un icono “M”.
+- Persistencia local en `localStorage` (`muta-v1`).
+- Sin agentes de fábrica: si no hay Tuki/Mut, la app pide crearlos.
+
+![Caso preparado](shot-case.png)
+
+## Verificado
+
+- Crear Tuki “Ana” y tarea “llamar a Luis” a las 16:00.
+- Crear Mut “Cierre de nómina” con “Marta Ruiz · RRHH”.
+- Crear caso “Cierre de septiembre” por 72,00 €.
+- `{ tuki: 'Ana', muts: 1, cases: 1, status: 'pending' }`.
+- Importar un .eml y un .ics reales: 1 correo y 2 eventos en el digest.\n- `pnpm build` OK; preview en `http://127.0.0.1:4400/`.
+
+## Límites honestos
+
+- Webapp local; no Tauri todavía.
+- Sin conectores reales de correo, WhatsApp, calendario ni ERP.
+- El análisis es manual/determinista; el LLM aún no redacta.
+- Notificaciones sujetas al permiso del navegador.
+- Es una base limpia, no el producto completo.
+
+## Relación con `muta/`
+
+`C:\SubstanzeHouse\muta\` queda archivado. Esta es la implementación nueva, sin parches de v0.1/v0.2.
