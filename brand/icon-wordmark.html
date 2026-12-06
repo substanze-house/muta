@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Space Grotesk';src:url('../public/fonts/space-grotesk.woff2') format('woff2');font-weight:300 700}
+*{margin:0;box-sizing:border-box}html,body{width:1024px;height:1024px;overflow:hidden}
+body{background:#f4f0e8;font-family:'Space Grotesk',sans-serif}
+.icon{position:relative;width:1024px;height:1024px;background:
+radial-gradient(circle at 30% 20%, #fbf8f1 0, #f4f0e8 50%, #ebe3d7 100%);
+display:grid;place-items:center;overflow:hidden}
+.icon:before{content:"";position:absolute;inset:54px;border:2px solid rgba(11,18,32,.08);border-radius:180px}
+.grain{position:absolute;inset:0;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+.word{position:relative;display:flex;align-items:baseline;letter-spacing:-.085em;color:#0b1220;font-size:700px;font-weight:500;line-height:.8;transform:translateY(-26px)}
+.word span{display:block}
+.dot{width:112px;height:112px;border-radius:50%;background:#2f6fed;margin-left:12px;position:relative;top:-4px;box-shadow:0 0 0 18px rgba(47,111,237,.08)}
+.small{position:absolute;bottom:96px;left:0;right:0;text-align:center;font:19px 'Space Grotesk';letter-spacing:.42em;color:#5a6470;text-transform:uppercase}
+</style></head><body><div class="icon"><div class="grain"></div><div class="word"><span>m</span><i class="dot"></i></div></div></body></html>

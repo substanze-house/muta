@@ -1,4 +1,4 @@
-# Muta v1.0
+# Muta v1.0\n\n<img src="brand/icon-wordmark-1024.png" alt="Icono de Muta" width="96" />
 
 > **Estado:** `v1.0.0-review` · repositorio público para revisión de empresas.
 >

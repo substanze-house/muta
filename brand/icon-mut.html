@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}html,body{width:1024px;height:1024px;overflow:hidden}
+body{background:#f4f0e8}
+.icon{width:1024px;height:1024px;background:radial-gradient(circle at 35% 20%,#fbf8f1,#f4f0e8 55%,#e9dfd1);display:grid;place-items:center}
+.tile{width:760px;height:760px;border-radius:210px;background:linear-gradient(160deg,#fbf3e6,#eee0cd 70%,#d8c6ae);border:3px solid rgba(180,155,125,.35);box-shadow:0 38px 70px rgba(11,18,32,.16), inset 0 2px 0 rgba(255,255,255,.8);position:relative;display:grid;place-items:center}
+.tile:after{content:"";position:absolute;inset:22px;border-radius:190px;border:1px solid rgba(255,255,255,.45)}
+.face{position:relative;width:420px;height:300px;margin-top:-40px}
+.eye{position:absolute;top:85px;width:44px;height:48px;border-radius:50%;background:#3c3834;box-shadow:inset 0 5px 8px rgba(0,0,0,.25)}
+.eye.l{left:92px}.eye.r{right:92px}
+.smile{position:absolute;left:50%;top:178px;width:64px;height:28px;border-bottom:8px solid #3c3834;border-radius:0 0 50% 50%;transform:translateX(-50%)}
+.core{position:absolute;width:176px;height:176px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe4ff,#8ccbff 45%,#2f6fed);box-shadow:0 0 0 22px rgba(255,255,255,.35), inset 0 0 0 5px rgba(255,255,255,.35);bottom:116px;left:50%;transform:translateX(-50%)}
+.core:after{content:"";position:absolute;inset:38px;border-radius:50%;border:4px solid rgba(255,255,255,.55)}
+</style></head><body><div class="icon"><div class="tile"><div class="face"><i class="eye l"></i><i class="eye r"></i><i class="smile"></i></div><div class="core"></div></div></div></body></html>
