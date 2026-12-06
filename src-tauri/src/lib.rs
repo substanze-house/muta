@@ -26,6 +26,7 @@ fn spawn_sidecar(app: &tauri::AppHandle) -> Option<CommandChild> {
             .args([server.to_string_lossy().to_string()])
             .env("MUTA_ROOT", runtime.to_string_lossy().to_string())
             .env("PORT", "4400")
+            .env("MUTA_PARENT_PID", std::process::id().to_string())
             .spawn()
             .ok()?;
         std::thread::sleep(std::time::Duration::from_millis(900));

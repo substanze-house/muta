@@ -366,6 +366,14 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+const parentPid = Number(process.env.MUTA_PARENT_PID || 0);
+if (parentPid) {
+  setInterval(() => {
+    try { process.kill(parentPid, 0); }
+    catch { process.exit(0); }
+  }, 2000).unref();
+}
+
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`Muta en http://127.0.0.1:${PORT}`);
   console.log(`Google: ${providers.google.configured ? 'configurado' : 'sin configurar'} · Microsoft: ${providers.microsoft.configured ? 'configurado' : 'sin configurar'} · iCloud: listo`);
